@@ -70,3 +70,27 @@ button:hover {
     border-left: 5px solid #007bff;
     border-radius: 5px;
 }
+
+.edit-btn,
+.delete-btn {
+    width: auto;
+    padding: 8px 12px;
+    margin-top: 10px;
+    margin-right: 10px;
+}
+
+.edit-btn {
+    background: orange;
+}
+
+.delete-btn {
+    background: red;
+}
+
+.edit-btn:hover {
+    background: darkorange;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
