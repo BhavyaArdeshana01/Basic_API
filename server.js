@@ -25,6 +25,54 @@ app.post("/notes", (req, res) => {
     res.status(201).json(note);
 });
 
+// DELETE API
+app.delete("/notes/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+
+    notes = notes.filter(note => note.id !== id);
+
+    res.json({
+        message: "Note deleted successfully"
+    });
+});
+
+// UPDATE API
+app.put("/notes/:id", (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    const note = notes.find(note => note.id === id);
+
+    if (!note) {
+        return res.status(404).json({
+            message: "Note not found"
+        });
+    }
+
+    note.title = req.body.title;
+    note.content = req.body.content;
+
+    res.json(note);
+});
+
+app.put("/notes/:id", (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    const note = notes.find(note => note.id === id);
+
+    if (!note) {
+        return res.status(404).json({
+            message: "Note not found"
+        });
+    }
+
+    note.title = req.body.title;
+    note.content = req.body.content;
+
+    res.json(note);
+});
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
